@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics Dashboard - QuiznLearn</title>
+    <link rel="stylesheet" href="statistics.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="./assets/logo.png">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-background">
+        <div class="bg-shape"></div>
+        <div class="bg-shape"></div>
+        <div class="bg-shape"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/home" class="logo-link" style="display:flex; align-items:center; text-decoration:none;">
+                    <img src="./assets/logo.png" alt="QuiznLearn Logo"
+                        style="width:40px; height:40px; margin-right:10px; border-radius:5px;">
+                    <h2>QuiznLearn</h2>
+                </a>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/teacher-dashboard" class="nav-link">Teacher Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/profile" class="nav-link">Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/statistics" class="nav-link active">Statistics</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/contact" class="nav-link">Contact Us</a>
+                </li>
+                <li class="nav-item" id="auth-item">
+                    <a href="#" class="nav-link" id="auth-link">Logout</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="statistics-container">
+            <!-- Header Section -->
+            <div class="statistics-header">
+                <div class="header-content">
+                    <h1>📊 Statistics Dashboard</h1>
+                    <p>Comprehensive insights into your quiz performance and student engagement</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Overview Section -->
+            <div class="overview-section">
+                <h2>Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-content">
+                            <h3 id="totalStudents">0</h3>
+                            <p>Total Students</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-content">
+                            <h3 id="totalQuizzes">0</h3>
+                            <p>Total Quizzes</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-content">
+                            <h3 id="totalAttempts">0</h3>
+                            <p>Total Attempts</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-content">
+                            <h3 id="averageScore">0%</h3>
+                            <p>Average Score</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <h3 id="highestScore">0%</h3>
+                            <p>Highest Score</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-content">
+                            <h3 id="recentAttempts">0</h3>
+                            <p>Recent Attempts</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Analytics Section -->
+            <div class="analytics-section">
+                <h2>Performance Analytics</h2>
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Grade Distribution</h3>
+                        <div class="grade-distribution" id="gradeDistribution">
+                            <!-- Grade distribution will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Performance Trends</h3>
+                        <div class="performance-trends" id="performanceTrends">
+                            <!-- Performance trends will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Question Difficulty</h3>
+                        <div class="question-difficulty" id="questionDifficulty">
+                            <!-- Question difficulty analysis will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Students Section -->
+            <div class="top-students-section">
+                <h2>Top Performing Students</h2>
+                <div class="students-list" id="topStudentsList">
+                    <!-- Top students will be loaded here -->
+                </div>
+            </div>
+
+            <!-- History Section -->
+            <div class="history-section">
+                <h2>Quiz History</h2>
+                <div class="history-table-container">
+                    <table class="history-table" id="historyTable">
+                        <thead>
+                            <tr>
+                                <th>Quiz Title</th>
+                                <th>Questions</th>
+                                <th>Duration</th>
+                                <th>Attempts</th>
+                                <th>Avg Score</th>
+                                <th>Created</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <!-- History data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="statistics.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - QuiznLearn</title>
+        <link rel="icon" type="image/png" href="./assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="student-dashboard.css">
+</head>
+
+<body>
+    <div class="animated-background">
+        <div class="bg-shape"></div>
+        <div class="bg-shape"></div>
+        <div class="bg-shape"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/home" class="logo-link" style="display:flex; align-items:center; text-decoration:none;">
+                    <img src="./assets/logo.png" alt="QuiznLearn Logo" style="width:40px; height:40px; margin-right:10px; border-radius:5px;">
+                    <h2>QuiznLearn</h2>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/student-dashboard" class="nav-link active">Student Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/profile" class="nav-link">Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/study-materials" class="nav-link">Study Materials</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/contact" class="nav-link">Contact Us</a>
+                </li>
+                <li class="nav-item" id="auth-item">
+                    <a href="#" class="nav-link" id="logoutBtn">Logout</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="dashboard-container">
+            <header class="dashboard-header">
+                <h1 id="studentName">Welcome, Student!</h1>
+                <p>Ready to test your knowledge? Join a quiz or review your past performance below.</p>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card join-card">
+                    <div class="stat-icon">✍️</div>
+                    <div class="stat-content">
+                        <h3>Join a New Quiz</h3>
+                        <form id="joinQuizForm">
+                            <div class="form-group">
+                                <label for="quizCode">Enter Quiz Code</label>
+                                <input type="text" id="quizCode" name="code" placeholder="E.g., 123456" maxlength="6" required>
+                                <small>Enter the 6-digit code provided by your teacher.</small>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Join Quiz Now</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="stat-card instructions-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-content">
+                        <h3>How to Join</h3>
+                        <ol>
+                            <li>Receive the unique 6-digit code from your teacher.</li>
+                            <li>Enter the code into the "Join a New Quiz" box.</li>
+                            <li>Click the "Join Quiz Now" button to begin.</li>
+                            <li>Good luck! Answer all questions before time runs out.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <section class="recent-activity">
+                <h2>Recent Quiz History</h2>
+                <div class="quiz-history-grid" id="recentQuizzesList">
+                    </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="errorModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="errorTitle">Error</h2>
+            <p id="errorMessage">An error occurred.</p>
+            <button class="btn btn-primary" id="closeErrorModalBtn">OK</button>
+        </div>
+    </div>
+
+    <script src="student-dashboard.js"></script>
+    <script>
+        // Mobile menu script
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+
+            if (hamburger) {
+                hamburger.addEventListener('click', () => {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+
+            // Modal close functionality
+            const errorModal = document.getElementById('errorModal');
+            const closeBtn = document.querySelector('.close-btn');
+            const okBtn = document.getElementById('closeErrorModalBtn');
+
+            const closeModal = () => errorModal.style.display = 'none';
+
+            if(closeBtn) closeBtn.addEventListener('click', closeModal);
+            if(okBtn) okBtn.addEventListener('click', closeModal);
+            
+            window.addEventListener('click', (event) => {
+                if (event.target == errorModal) {
+                    closeModal();
+                }
+            });
+        });
+
+        // The global closeErrorModal function for the original JS file to use
+        function closeErrorModal() {
+            document.getElementById('errorModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

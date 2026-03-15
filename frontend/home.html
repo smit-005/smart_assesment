@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="QuiznLearn - Modern comprehensive quiz management platform for educators and students on Indian States and Capitals.">
+    <meta name="keywords"
+        content="quiz, education, learning, assessment, teachers, students, India, states, capitals, geography">
+    <title>QuiznLearn - Indian States and Capitals</title>
+    <link rel="icon" type="image/png" href="./assets/logo.png">
+    <link rel="stylesheet" href="home.css">
+    <link rel="preload"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        as="style"><!-- Bootstrap CSS (if not already added) -->
+
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+
+</head>
+
+<body>
+    <div class="animated-background">
+        <div class="bg-shape"></div>
+        <div class="bg-shape"></div>
+        <div class="bg-shape"></div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="/home" class="nav-logo">
+                <img src="./assets/logo.png" alt="QuiznLearn Logo">
+                <h2>QuiznLearn</h2>
+            </a>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="/home" class="nav-link active">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/profile" class="nav-link">Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/study-materials" class="nav-link">Study
+                        Materials</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/contact" class="nav-link">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/login" class="nav-link" id="auth-link">Login</a>
+                </li>
+            </ul>
+
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="hero-particles" id="hero-particles"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>✨</span>
+                New Learning Experience
+            </div>
+            <h1>Master Indian States & Capitals with Fun Quizzes</h1>
+            <p>Transform learning with our interactive platform focused on
+                the 28 states and 8 union territories of India</p>
+            <div class="hero-buttons">
+                <a href="/login" class="btn btn-primary">
+                    <span>👩‍🏫</span>
+                    Start Teaching
+                </a>
+                <a href="/demo-quiz-new" class="btn btn-secondary">
+                    <span>🎓</span>
+                    Try a Demo Quiz
+                </a>
+            </div>
+        </div>
+    </section>
+    <section class="section features-section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <span>🚀</span>
+                    Platform Features
+                </div>
+                <h2 class="section-title">Powerful Tools for Mastering Indian Geography</h2>
+                <p class="section-description">Discover the comprehensive suite of features designed to enhance your
+                    learning experience</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-icon"><i class="bi bi-pencil-square"></i></div>
+                    <h3>Smart Quiz Builder</h3>
+                    <p>Create sophisticated quizzes with our intuitive builder featuring multiple question types on
+                        states and capitals</p>
+                </div>
+
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-icon"><i class="bi bi-card-checklist"></i></div>
+                    <h3>List Integration</h3>
+                    <p>Import questions directly from a list of states and capitals with automatic formatting and error
+                        detection</p>
+                </div>
+
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-icon"><i class="bi bi-key-fill"></i></div>
+                    <h3>Secure Access Codes</h3>
+                    <p>Generate unique, time-sensitive quiz codes ensuring controlled access and preventing unauthorized
+                        participation</p>
+                </div>
+
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-icon"><i class="bi bi-stopwatch"></i></div>
+                    <h3>Advanced Timing</h3>
+                    <p>Flexible time management with custom durations, countdown timers, and automatic submission for
+                        fair assessment</p>
+                </div>
+
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-icon"><i class="bi bi-shield-lock-fill"></i></div>
+                    <h3>Anti-Cheating Security</h3>
+                    <p>Comprehensive security measures including fullscreen lock, copy-paste prevention, and tab
+                        monitoring</p>
+                </div>
+
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-icon"><i class="bi bi-bar-chart-line-fill"></i></div>
+                    <h3>Detailed Analytics</h3>
+                    <p>In-depth performance analysis with visual charts, progress tracking, and exportable reports for
+                        insights</p>
+                </div>
+
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-icon"><i class="bi bi-person-gear"></i></div>
+                    <h3>Profile Management</h3>
+                    <p>Complete user profiles with customizable settings, preferences, and comprehensive account
+                        management</p>
+                </div>
+
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-icon"><i class="bi bi-play-circle-fill"></i></div>
+                    <h3>Demo Experience</h3>
+                    <p>Try our platform risk-free with an interactive demo quiz on states and capitals - no registration
+                        required!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="section how-it-works-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <span>📋</span>
+                    How It Works
+                </div>
+                <h2 class="section-title">Simple Process, Powerful
+                    Results</h2>
+                <p class="section-description">Get started in minutes with
+                    our streamlined workflow designed for both educators and
+                    students</p>
+            </div>
+
+            <div class="workflow-grid">
+                <div class="workflow-section">
+                    <h3>For Educators</h3>
+                    <div class="steps-grid">
+                        <div class="step-card scroll-reveal">
+                            <div class="step-number">1</div>
+                            <h4>Create Account</h4>
+                            <p>Sign up and access your comprehensive teacher
+                                dashboard with all management tools</p>
+                        </div>
+                        <div class="step-card scroll-reveal">
+                            <div class="step-number">2</div>
+                            <h4>Build Your Quiz</h4>
+                            <p>Use our advanced builder or import from a
+                                list to create engaging assessments</p>
+                        </div>
+                        <div class="step-card scroll-reveal">
+                            <div class="step-number">3</div>
+                            <h4>Generate Code</h4>
+                            <p>Create unique access codes with custom
+                                settings and time restrictions</p>
+                        </div>
+                        <div class="step-card scroll-reveal">
+                            <div class="step-number">4</div>
+                            <h4>Monitor & Analyze</h4>
+                            <p>Track real-time progress and generate
+                                comprehensive performance reports</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-section">
+                    <h3>For Students</h3>
+                    <div class="steps-grid">
+                        <div class="step-card scroll-reveal">
+                            <div class="step-number">1</div>
+                            <h4>Join Platform</h4>
+                            <p>Create your student account and complete your
+                                personalized profile</p>
+                        </div>
+                        <div class="step-card scroll-reveal">
+                            <div class="step-number">2</div>
+                            <h4>Enter Quiz Code</h4>
+                            <p>Use the unique code provided by your
+                                instructor to access the quiz</p>
+                        </div>
+                        <div class="step-card scroll-reveal">
+                            <div class="step-number">3</div>
+                            <h4>Take Secure Quiz</h4>
+                            <p>Complete your assessment in our secure,
+                                fullscreen testing environment</p>
+                        </div>
+                        <div class="step-card scroll-reveal">
+                            <div class="step-number">4</div>
+                            <h4>Review Results</h4>
+                            <p>Get instant feedback and access your complete
+                                performance history</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section security-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <span>🔒</span>
+                    Security & Technology
+                </div>
+                <h2 class="section-title">Advanced Security for Academic
+                    Integrity</h2>
+                <p class="section-description">Our comprehensive security
+                    measures ensure fair, honest, and reliable assessment
+                    experiences</p>
+            </div>
+
+            <div class="security-grid">
+                <div class="security-card scroll-reveal">
+                    <div class="security-icon">🖥️</div>
+                    <h3>Fullscreen Protection</h3>
+                    <p>Mandatory fullscreen mode prevents external
+                        distractions and maintains focused testing
+                        environment</p>
+                </div>
+
+                <div class="security-card scroll-reveal">
+                    <div class="security-icon">🚫</div>
+                    <h3>Copy-Paste Prevention</h3>
+                    <p>Advanced restrictions prevent copying, pasting, and
+                        right-click functionality during assessments</p>
+                </div>
+
+                <div class="security-card scroll-reveal">
+                    <div class="security-icon">⏰</div>
+                    <h3>Auto-Submission</h3>
+                    <p>Automatic submission when time expires ensures
+                        consistent timing and prevents overtime
+                        advantages</p>
+                </div>
+
+                <div class="security-card scroll-reveal">
+                    <div class="security-icon">📱</div>
+                    <h3>Activity Monitoring</h3>
+                    <p>Real-time tracking of tab switching, window changes,
+                        and suspicious activities during quizzes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section demo-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <span>🎮</span>
+                    Try It Now
+                </div>
+                <h2 class="section-title">Experience Our Platform</h2>
+                <p class="section-description">Test drive our quiz system
+                    with a free interactive demo on states and capitals - no
+                    registration required!</p>
+            </div>
+
+            <div class="demo-card scroll-reveal">
+                <h3>Interactive Demo Quiz</h3>
+                <p>Experience our complete quiz system with sample questions
+                    showcasing all platform features and capabilities</p>
+                <div class="demo-features">
+                    <span class="demo-tag">✓ No Registration</span>
+                    <span class="demo-tag">⏱️ 10 Sec for Each</span>
+                    <span class="demo-tag">📊 Instant Results</span>
+                    <span class="demo-tag">🔒 Full Security</span>
+                </div>
+                <a href="/demo-quiz-new" class="btn btn-primary">
+                    <span>🚀</span>
+                    Launch Demo Quiz
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section cta-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Ready to Transform Your
+                    Educational Experience?</h2>
+                <p class="section-description">Join thousands of educators
+                    and students already using our comprehensive quiz
+                    management platform</p>
+            </div>
+            <div class="cta-buttons">
+                <a href="/login" class="btn btn-primary">
+                    <span>🎯</span>
+                    Get Started Free
+                </a>
+                <a href="#features" class="btn btn-secondary">
+                    <span>📋</span>
+                    Explore All Features
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section user-types-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <span>🎯</span>
+                    Choose Your Path
+                </div>
+                <h2 class="section-title">Designed for Every Learner</h2>
+                <p class="section-description">Whether you're an educator
+                    creating assessments or a student taking them, we've
+                    built the perfect experience for you</p>
+            </div>
+
+            <div class="user-types-grid">
+                <div class="user-card teacher-card scroll-reveal">
+                    <div class="user-icon">👩‍🏫</div>
+                    <h3>For Educators</h3>
+                    <p>Comprehensive quiz management with advanced creation
+                        tools, real-time analytics, and seamless student
+                        monitoring focused on Indian geography</p>
+                    <ul class="feature-list">
+                        <li>Advanced quiz builder for states and
+                            capitals</li>
+                        <li>Bulk quiz generation from lists of states</li>
+                        <li>Real-time student monitoring dashboard</li>
+                        <li>Comprehensive performance analytics</li>
+                        <li>Secure code generation system</li>
+                        <li>Customizable time management</li>
+                    </ul>
+                    <a href="/teacher-dashboard" class="btn user-btn">Access
+                        Teacher Dashboard</a>
+                </div>
+
+                <div class="user-card student-card scroll-reveal">
+                    <div class="user-icon">👨‍🎓</div>
+                    <h3>For Students</h3>
+                    <p>Secure, intuitive quiz-taking experience with
+                        comprehensive tracking and instant feedback systems
+                        on your knowledge of India</p>
+                    <ul class="feature-list">
+                        <li>Simple code-based quiz access</li>
+                        <li>Secure fullscreen testing environment</li>
+                        <li>Instant results and feedback</li>
+                        <li>Complete quiz history tracking</li>
+                        <li>Personalized performance insights</li>
+                        <li>Free demo quizzes available</li>
+                    </ul>
+                    <a href="/student-dashboard" class="btn user-btn">Access
+                        Student Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="footer bg-dark text-light py-4 mt-5">
+        <footer>
+            <p>
+                © 2025 <strong>QuiznLearn</strong>. All rights reserved.
+            </p>
+
+        </footer>
+
+
+        <a href="#" class="back-to-top" id="back-to-top">
+            <span>↑</span>
+        </a>
+
+        <script src="home.js"></script>
+</body>
+
+</html>

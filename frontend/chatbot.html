@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian States Chatbot 🇮🇳 - QuiznLearn</title>
+    
+    <link rel="stylesheet" href="chatbot.css">
+
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" as="style">
+</head>
+<body>
+    <div class="animated-background">
+        <div class="bg-shape"></div>
+        <div class="bg-shape"></div>
+        <div class="bg-shape"></div>
+    </div>
+
+    <div class="chatbot-container">
+        <div class="header">
+            <h2>Indian States Explorer</h2>
+        </div>
+        <div class="chat-window" id="chat-window">
+            <div class="message bot-message">
+                <p>Namaste! 🙏 Ask me about any Indian state, and I'll tell you its capital and an amazing fact!</p>
+            </div>
+        </div>
+        <form class="chat-form" id="chat-form">
+            <input type="text" id="user-input" placeholder="Type a state name..." required>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <script src="chatbot.js"></script>
+</body>
+</html>

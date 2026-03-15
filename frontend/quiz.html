@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="quiz-info">
+                <h1 id="quizTitle">Quiz</h1>
+                <div class="quiz-meta">
+                    <span id="questionCounter">Question 1 of 1</span>
+                    <span id="quizActivationTime">Quiz Active: --:--</span>
+                    <span id="questionTimeRemaining">Question Time: 15s</span>
+                </div>
+            </div>
+            <div class="user-info">
+                <span id="studentName">Student</span>
+                <button id="exitBtn" class="btn btn-secondary">Exit Quiz</button>
+            </div>
+        </header>
+
+        <main>
+            <div class="quiz-container">
+                <div id="questionContainer" class="question-container">
+                    <!-- Questions will be loaded here -->
+                </div>
+
+                <!-- Answer Input Section for Short Questions -->
+                <div id="answerInputSection" class="answer-input-section" style="display: none;">
+                    <div class="answer-label">
+                        <label for="answerInput">Your Answer:</label>
+                    </div>
+                    <div class="answer-field-container">
+                        <input type="text" id="answerInput" class="answer-input" placeholder="Type your answer here..." autocomplete="off">
+                    </div>
+                    <div class="answer-actions">
+                        <button id="submitAnswerBtn" class="btn btn-primary">Submit Answer</button>
+                        <button id="clearAnswerBtn" class="btn btn-secondary">Clear</button>
+                    </div>
+                </div>
+
+                <div class="quiz-navigation">
+                    <button id="prevBtn" class="btn btn-secondary" disabled>Previous</button>
+                    <button id="nextBtn" class="btn btn-primary">Next</button>
+                    <button id="submitBtn" class="btn btn-primary" style="display: none;">Submit Quiz</button>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Quiz Complete Modal -->
+    <div id="quizCompleteModal" class="modal">
+        <div class="modal-content">
+            <h2>Quiz Complete!</h2>
+            <p>You have completed the quiz.</p>
+            <div class="quiz-summary">
+                <p>Total Questions: <span id="totalQuestions">0</span></p>
+                <p>Answered Questions: <span id="answeredQuestions">0</span></p>
+            </div>
+            <button id="backToDashboardBtn" class="btn btn-primary">Back to Dashboard</button>
+        </div>
+    </div>
+
+    <!-- Time Expired Modal -->
+    <div id="timeExpiredModal" class="modal">
+        <div class="modal-content">
+            <h2>Time's Up!</h2>
+            <p>Your quiz time has expired. The quiz will be submitted automatically.</p>
+            <button id="timeExpiredBtn" class="btn btn-primary">OK</button>
+        </div>
+    </div>
+
+    <!-- Quiz Results Modal -->
+    <div id="quizResultsModal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close">&times;</span>
+            <h2>Quiz Results 🎯</h2>
+            
+            <div class="results-summary">
+                <div class="result-card">
+                    <h3>Final Score</h3>
+                    <div class="score-display">
+                        <span id="finalScore">0/0</span>
+                    </div>
+                </div>
+                <div class="result-card">
+                    <h3>Percentage</h3>
+                    <div class="percentage-display">
+                        <span id="finalPercentage">0%</span>
+                    </div>
+                </div>
+                <div class="result-card">
+                    <h3>Time Taken</h3>
+                    <div class="time-display">
+                        <span id="timeTaken">0:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-results">
+                <h3>Question-by-Question Results</h3>
+                <div id="questionResults">
+                    <!-- Question results will be loaded here -->
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="window.location.href='/student-dashboard'">Back to Dashboard</button>
+                <button class="btn btn-secondary" onclick="window.location.href='/quiz'">Take Another Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="quiz.js"></script>
+</body>
+</html>
+

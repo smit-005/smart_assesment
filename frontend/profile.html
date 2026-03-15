@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - QuiznLearn</title>
+    <link rel="stylesheet" href="profile.css">
+    <link rel="icon" type="image/png" href="./assets/logo.png">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/home" class="logo-link" style="display:flex; align-items:center; text-decoration:none;">
+                    <img src="./assets/logo.png" alt="QuiznLearn Logo"
+                        style="width:40px; height:40px; margin-right:10px; border-radius:5px;">
+                    <h2>QuiznLearn</h2>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <!-- Dynamic Home link -->
+                    <a href="/home" class="nav-link" id="home-link">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/profile" class="nav-link active">Profile</a>
+                </li>
+                <!-- replace this: -->
+                <!-- <li class="nav-item">
+                    <a href="/study-materials" class="nav-link">Study Materials</a>
+                </li> -->
+
+                <!-- with this placeholder (script will fill it): -->
+                <li class="nav-item" id="role-link"></li>
+
+                <li class="nav-item">
+                    <a href="/contact" class="nav-link">Contact Us</a>
+                </li>
+                <li class="nav-item" id="auth-item">
+                    <a href="/login" class="nav-link" id="auth-link">Login</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="profile-container">
+            <div class="profile-header">
+                <h1>Profile</h1>
+                <p>Manage your account information</p>
+            </div>
+
+            <div class="profile-content">
+                <div class="profile-info" id="profileInfo">
+                    <!-- Profile information will be loaded here -->
+                </div>
+
+                <div class="profile-actions">
+                    <button class="btn btn-primary" id="editProfileBtn">Edit Profile</button>
+                    <button class="btn btn-secondary" id="changePasswordBtn">Change Password</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="editProfileModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit Profile</h2>
+            <form id="editProfileForm">
+                <div class="form-group">
+                    <label for="editUsername">Username</label>
+                    <input type="text" id="editUsername" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="editEmail">Email</label>
+                    <input type="email" id="editEmail" name="email" required>
+                </div>
+
+                <!-- Teacher-specific fields -->
+                <div class="form-group teacher-field" id="editFirstNameGroup">
+                    <label for="editFirstName">First Name</label>
+                    <input type="text" id="editFirstName" name="firstName">
+                </div>
+                <div class="form-group teacher-field" id="editLastNameGroup">
+                    <label for="editLastName">Last Name</label>
+                    <input type="text" id="editLastName" name="lastName">
+                </div>
+                <div class="form-group teacher-field" id="editPhoneGroup">
+                    <label for="editPhone">Phone</label>
+                    <input type="tel" id="editPhone" name="phone">
+                </div>
+                <div class="form-group teacher-field" id="editSchoolGroup">
+                    <label for="editSchool">School</label>
+                    <input type="text" id="editSchool" name="school">
+                </div>
+                <div class="form-group teacher-field" id="editExperienceGroup">
+                    <label for="editExperience">Experience (years)</label>
+                    <input type="number" id="editExperience" name="experience" min="0">
+                </div>
+
+                <!-- Student-specific fields -->
+                <div class="form-group student-field" id="editFullNameGroup">
+                    <label for="editFullName">Full Name</label>
+                    <input type="text" id="editFullName" name="fullName">
+                </div>
+                <div class="form-group student-field" id="editDateOfBirthGroup">
+                    <label for="editDateOfBirth">Date of Birth</label>
+                    <input type="date" id="editDateOfBirth" name="dateOfBirth">
+                </div>
+                <div class="form-group student-field" id="editDomainGroup">
+                    <label for="editDomain">Domain</label>
+                    <input type="text" id="editDomain" name="domain" placeholder="e.g., Computer Science, Mathematics">
+                </div>
+                <div class="form-group student-field" id="editContactNumberGroup">
+                    <label for="editContactNumber">Contact Number</label>
+                    <input type="tel" id="editContactNumber" name="contactNumber">
+                </div>
+                <div class="form-group student-field" id="editGenderGroup">
+                    <label for="editGender">Gender</label>
+                    <select id="editGender" name="gender">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal" id="changePasswordModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Change Password</h2>
+            <form id="changePasswordForm">
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword" name="currentPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" name="newPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Change Password</button>
+                    <button type="button" class="btn btn-secondary" id="cancelPasswordBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="profile.js"></script>
+</body>
+
+</html>

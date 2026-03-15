@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Quiz - QuiznLearn </title>
+    <link rel="icon" type="image/png" href="./assets/logo.png">
+    <link rel="stylesheet" href="create-quiz.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/home" class="logo-link" style="display:flex; align-items:center; text-decoration:none;">
+                    <img src="./assets/logo.png" alt="QuiznLearn Logo"
+                        style="width:40px; height:40px; margin-right:10px; border-radius:5px;">
+                    <h2>
+                        QuiznLearn
+                    </h2>
+                </a>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/teacher-dashboard" class="nav-link">Teacher Dashboard</a>
+                </li>
+                <!-- <li class="nav-item">
+                    <a href="/quiz" class="nav-link">Quiz</a>
+                </li> -->
+                <li class="nav-item">
+                    <a href="/profile" class="nav-link">Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/statistics" class="nav-link">Statistics</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/contact" class="nav-link">Contact Us</a>
+                </li>
+                <li class="nav-item" id="auth-item">
+                    <a href="/login" class="nav-link" id="auth-link">Logout</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="create-quiz-container">
+            <div class="page-header">
+                <h1>Create Quiz</h1>
+                <p>Choose your quiz creation method</p>
+            </div>
+
+            <!-- Quiz Creation Options -->
+            <div class="creation-options">
+                <div class="creation-card" id="manualQuizCard">
+                    <div class="creation-icon">✏</div>
+                    <h3>Manual Quiz</h3>
+                    <p>Create a custom quiz with your own questions and answers</p>
+                    <button class="select-method-btn" data-method="manual">Select Method</button>
+                </div>
+
+                <div class="creation-card" id="autoQuizCard">
+                    <div class="creation-icon">📊</div>
+                    <h3>Auto Quiz</h3>
+                    <p>Generate from QuestionBank or upload PDF/Excel</p>
+                    <button class="select-method-btn" data-method="auto">Select Method</button>
+                </div>
+            </div>
+
+            <!-- Manual Quiz Creation Form -->
+            <div class="quiz-form" id="manualQuizForm" style="display: none;">
+                <div class="form-header">
+                    <h2>Manual Quiz Creation</h2>
+                    <button class="back-btn" id="backToOptions">← Back to Options</button>
+                </div>
+
+                <form id="manualQuizFormElement">
+                    <div class="form-section">
+                        <h3>Quiz Details</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="quizTitle">Quiz Title *</label>
+                                <input type="text" id="quizTitle" name="title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="quizDuration">Quiz Activation Duration (minutes) *</label>
+                                <input type="number" id="quizDuration" name="duration" min="1" required>
+                                <small class="form-help">Quiz will be active for this duration. Each question has 15 seconds.</small>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="quizDescription">Description</label>
+                            <textarea id="quizDescription" name="description" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Questions</h3>
+                        <div id="questionsContainer">
+                            <!-- Questions will be added here dynamically -->
+                        </div>
+                        <button type="button" class="btn btn-secondary" id="addQuestionBtn">+ Add Question</button>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Create Quiz</button>
+                        <button type="button" class="btn btn-secondary" id="previewQuizBtn">Preview Quiz</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Auto Quiz Creation Form -->
+            <div class="quiz-form" id="autoQuizForm" style="display: none;">
+                <div class="form-header">
+                    <h2>Auto Quiz Generation</h2>
+                    <button class="back-btn" id="backToOptionsAuto">← Back to Options</button>
+                </div>
+
+                <form id="autoQuizFormElement">
+                    <div class="form-section">
+                        <h3>Quiz Details</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="autoQuizTitle">Quiz Title *</label>
+                                <input type="text" id="autoQuizTitle" name="title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="autoQuizDuration">Quiz Activation Duration (minutes) *</label>
+                                <input type="number" id="autoQuizDuration" name="duration" min="1" required>
+                                <small class="form-help">Quiz will be active for this duration. Each question has 15 seconds.</small>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="autoQuizDescription">Description</label>
+                            <textarea id="autoQuizDescription" name="description" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Auto Mode</h3>
+                        <!-- <div class="form-row">
+                            <div class="form-group">
+                                <label>
+                                    <input type="radio" name="autoMode" value="bank" checked>
+                                    From QuestionBank
+                                </label>
+                                <label style="margin-left:16px;">
+                                    <input type="radio" name="autoMode" value="upload">
+                                    Upload PDF/Excel
+                                </label>
+                            </div>
+                        </div> -->
+
+                        <div id="autoBankSection">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="bankCategory">Category</label>
+                                    <input type="text" id="bankCategory" name="category"
+                                        placeholder="e.g., general, math">
+                                </div>
+                                <div class="form-group">
+                                    <label for="bankDifficulty">Difficulty</label>
+                                    <select id="bankDifficulty" name="difficulty">
+                                        <option value="">Any</option>
+                                        <option value="easy">Easy</option>
+                                        <option value="medium">Medium</option>
+                                        <option value="hard">Hard</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="bankQuestionCount">Number of Questions *</label>
+                                    <input type="number" id="bankQuestionCount" name="bankQuestionCount" min="1"
+                                        max="100">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="autoUploadSection" style="display:none;">
+                            <div class="excel-instructions">
+                                <h4>📋 Excel File Format Instructions</h4>
+                                <div class="format-details">
+                                    <p><strong>Required Format:</strong> Your Excel file must follow this exact structure:</p>
+                                    <div class="format-table">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>Column A</th>
+                                                    <th>Column B</th>
+                                                    <th>Column C</th>
+                                                    <th>Column D</th>
+                                                    <th>Column E</th>
+                                                    <th>Column F</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><strong>Question</strong></td>
+                                                    <td><strong>Option A</strong></td>
+                                                    <td><strong>Option B</strong></td>
+                                                    <td><strong>Option C</strong></td>
+                                                    <td><strong>Option D</strong></td>
+                                                    <td><strong>Correct Answer</strong></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>What is 2+2?</td>
+                                                    <td>3</td>
+                                                    <td>4</td>
+                                                    <td>5</td>
+                                                    <td>6</td>
+                                                    <td>B</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="format-rules">
+                                        <h5>📝 Format Rules:</h5>
+                                        <ul>
+                                            <li><strong>Header Row:</strong> First row must contain: Question, A, B, C, D, Correct</li>
+                                            <li><strong>Question:</strong> Column A - The question text (required)</li>
+                                            <li><strong>Options:</strong> Columns B-E - Multiple choice options (at least 2 required)</li>
+                                            <li><strong>Correct Answer:</strong> Column F - Must be A, B, C, or D (required)</li>
+                                            <li><strong>Empty Options:</strong> Leave cells empty if you have fewer than 4 options</li>
+                                        </ul>
+                                    </div>
+                                    <div class="template-download">
+                                        <button type="button" class="btn btn-secondary" id="downloadTemplateBtn">
+                                            📥 Download Excel Template
+                                        </button>
+                                        <small>Use this template to ensure correct format</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="uploadFile">Upload Excel File *</label>
+                                <input type="file" id="uploadFile" name="file" accept=".xlsx,.xls">
+                                <small>Supported: .xlsx, .xls (Max 5MB)</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="uploadQuestionCount">Number of Questions to Show *</label>
+                                <input type="number" id="uploadQuestionCount" name="uploadQuestionCount" min="1"
+                                    max="100">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Generate Quiz</button>
+                        <button type="button" class="btn btn-secondary" id="validateFileBtn">Validate File</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Quiz Code Modal -->
+            <div class="modal" id="quizCodeModal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>Quiz Created Successfully! 🎉</h2>
+                    <div class="quiz-code-display">
+                        <p>Your quiz code is:</p>
+                        <div class="code-box" id="quizCodeDisplay"></div>
+                        <p class="code-instructions">Share this code with your students to join the quiz</p>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn btn-primary" id="startQuizNowBtn">Start Quiz Now</button>
+                        <button class="btn btn-secondary" id="copyCodeBtn">Copy Code</button>
+                        <button class="btn btn-success" id="downloadAnswersBtn">📄 Download Answer Key</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Modal -->
+            <div class="modal" id="previewModal">
+                <div class="modal-content large-modal">
+                    <span class="close">&times;</span>
+                    <h2>Quiz Preview</h2>
+                    <div id="previewContent">
+                        <!-- Preview content will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="create-quiz.js"></script>
+</body>
+
+</html>

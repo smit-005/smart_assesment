@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Quiz - QuiznLearn</title>
+    <link rel="icon" type="image/png" href="./assets/logo.png">
+    <link rel="stylesheet" href="demo-quiz-new.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="animated-background">
+        <div class="bg-shape"></div>
+        <div class="bg-shape"></div>
+        <div class="bg-shape"></div>
+    </div>
+
+    <div class="container">
+
+        <!-- Quiz Selection Section -->
+        <div id="quizSelection" class="quiz-section">
+            <header>
+                <div class="quiz-info">
+                    <h1>Demo Quiz</h1>
+                    <div class="quiz-meta">
+                        <span>Test your knowledge of Indian States & Capitals</span>
+                    </div>
+                </div>
+                <div class="user-info">
+                    <button id="backToHome" class="btn btn-secondary">Back to Home</button>
+                </div>
+            </header>
+
+            <div class="quiz-container">
+                <div class="quiz-options">
+                    <div class="quiz-category">
+                        <h3>📚 Quiz Category</h3>
+                        <div class="category-grid">
+                            <div class="category-card selected" data-category="states">
+                                <span class="category-icon">🏛️</span>
+                                <h4>Indian States & Capitals</h4>
+                                <p>Test your knowledge of Indian geography with questions about states and their capitals.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-settings">
+                        <h3>⚙️ Quiz Settings</h3>
+                        <div class="setting-group">
+                            <label for="questionCount">Number of Questions:</label>
+                            <select id="questionCount" class="form-select">
+                                <option value="">Select count</option>
+                                <option value="5">5 Questions</option>
+                                <option value="10">10 Questions</option>
+                                <option value="15">15 Questions</option>
+                                <option value="20">20 Questions</option>
+                                <option value="25">25 Questions</option>
+                                <option value="30">30 Questions</option>
+                                <option value="35">35 Questions</option>
+                                <option value="40">40 Questions</option>
+                            </select>
+                        </div>
+                        <div class="setting-group">
+                            <label for="timeLimit">Time Limit (seconds):</label>
+                            <select id="timeLimit" class="form-select">
+                                <option value="">Select time</option>
+                                <option value="5">5 seconds</option>
+                                <option value="10">10 seconds</option>
+                                <option value="15">15 seconds</option>
+                                <option value="20">20 seconds</option>
+                                <option value="25">25 seconds</option>
+                                <option value="30">30 seconds</option>
+                            </select>
+                        </div>
+                        <!-- <div class="setting-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="fullscreenMode" checked>
+                                <span class="checkmark"></span>
+                                Enable Fullscreen Mode
+                            </label>
+                        </div>
+                        <div class="setting-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="securityMode" checked>
+                                <span class="checkmark"></span>
+                                Enable Security Features
+                            </label>
+                        </div> -->
+                    </div>
+                </div>
+
+                <div class="quiz-instructions">
+                    <h3>📋 Quiz Instructions</h3>
+                    <div class="instructions-grid">
+                        <div class="instruction-item">
+                            <span class="instruction-icon">🎯</span>
+                            <div>
+                                <h4>Indian States & Capitals</h4>
+                                <p>Test your knowledge of all 28 states and 8 union territories of India with their capitals.</p>
+                            </div>
+                        </div>
+                        <div class="instruction-item">
+                            <span class="instruction-icon">⚙️</span>
+                            <div>
+                                <h4>Customize Settings</h4>
+                                <p>Choose from 5 to 40 questions and set time limit from 5 to 30 seconds per question.</p>
+                            </div>
+                        </div>
+                        <div class="instruction-item">
+                            <span class="instruction-icon">⏱️</span>
+                            <div>
+                                <h4>Time Management</h4>
+                                <p>Each question has a time limit. Answer quickly and accurately to maximize your score.</p>
+                            </div>
+                        </div>
+                        <div class="instruction-item">
+                            <span class="instruction-icon">🏆</span>
+                            <div>
+                                <h4>Track Progress</h4>
+                                <p>Monitor your performance with real-time progress tracking and detailed results.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="startQuizBtn" class="btn btn-primary" disabled>🚀 Start Quiz</button>
+                    <button id="previewQuizBtn" class="btn btn-secondary">👁️ Preview Questions</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Interface -->
+        <div id="quizInterface" class="quiz-section" style="display: none;">
+            <header>
+                <div class="quiz-info">
+                    <h1 id="quizTitle">Quiz Title</h1>
+                    <div class="quiz-meta">
+                        <span id="questionCounter">Question 1 of 10</span>
+                        <span id="timeRemaining">⏰ 20s</span>
+                    </div>
+                </div>
+                <div class="user-info">
+                    <button id="exitQuizBtn" class="btn btn-secondary">Exit Quiz</button>
+                </div>
+            </header>
+
+            <div class="quiz-container">
+                <div class="question-container">
+                    <div class="question-text" id="questionText">
+                        Question text will appear here...
+                    </div>
+                    <div class="question-image" id="questionImage" style="display: none;">
+                        <img src="" alt="Question Image">
+                    </div>
+                    
+                    <div class="options-container" id="optionsContainer">
+                        <!-- Options will be dynamically generated -->
+                    </div>
+                </div>
+
+                <div class="quiz-navigation">
+                    <button id="prevQuestionBtn" class="btn btn-secondary">← Previous</button>
+                    <button id="nextQuestionBtn" class="btn btn-primary">Next →</button>
+                    <button id="submitQuizBtn" class="btn btn-primary" style="display: none;">Submit Quiz</button>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <div id="securityWarning" class="security-warning" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Quiz Results -->
+        <div id="quizResults" class="quiz-section" style="display: none;">
+            <header>
+                <div class="quiz-info">
+                    <h1>🎉 Quiz Results</h1>
+                </div>
+            </header>
+
+            <div class="quiz-container">
+                <div class="results-summary">
+                    <div class="result-card">
+                        <h3>Score</h3>
+                        <div class="score-display" id="finalScore">8/10</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Percentage</h3>
+                        <div class="percentage-display" id="finalPercentage">80%</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Time Taken</h3>
+                        <div class="time-display" id="timeTaken">2:30</div>
+                    </div>
+                </div>
+
+                <div class="performance-message">
+                    <p class="performance-text" id="performanceText">
+                        Excellent performance! You have shown great knowledge in this subject.
+                    </p>
+                </div>
+
+                <div class="question-results">
+                    <h3>📋 Detailed Results</h3>
+                    <div id="questionResults">
+                        <!-- Detailed results will be generated here -->
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="retryQuizBtn" class="btn btn-primary">🔄 Retry Quiz</button>
+                    <button id="newQuizBtn" class="btn btn-secondary">📚 New Quiz</button>
+                    <button id="homeBtn" class="btn btn-primary">🏠 Go Home</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Modal -->
+        <div id="previewModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>👁️ Quiz Preview</h3>
+                    <button class="close-btn" id="closePreviewBtn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="previewQuestions">
+                        <!-- Preview questions will be loaded here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="startFromPreviewBtn" class="btn btn-primary">🚀 Start Quiz</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Modal -->
+        <div id="securityModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>⚠️ Security Warning</h3>
+                    <button class="close-btn" id="securityCloseBtn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p id="securityMessage">Security violation detected!</p>
+                </div>
+                <div class="modal-footer">
+                    <button id="securityOkBtn" class="btn btn-primary">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="demo-quiz-new.js"></script>
+</body>
+</html>
+

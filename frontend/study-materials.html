@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Materials - QuiznLearn</title>
+    <link rel="icon" href="./assets/logo.png" type="image/png">
+    <!-- Google Fonts for kids -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Fredoka:wght@400;500;600&family=Bubblegum+Sans&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="study-materials.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/home" class="logo-link" style="display:flex; align-items:center; text-decoration:none;">
+                    <img src="./assets/logo.png" alt="QuiznLearn Logo"
+                        style="width:40px; height:40px; margin-right:10px; border-radius:5px;">
+                    <h2>QuiznLearn</h2>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <!-- Dynamic Home link -->
+                    <a href="/home" class="nav-link" id="home-link">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/profile" class="nav-link">Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/study-materials" class="nav-link active">Study Materials</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/contact" class="nav-link">Contact Us</a>
+                </li>
+                <li class="nav-item" id="auth-item">
+                    <a href="/login" class="nav-link" id="auth-link">Login</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <!-- Search Container -->
+    <div class="search-container" id="searchContainer">
+        <input type="text" class="search-input" id="searchInput" placeholder="🔍 Search for a state or capital..."
+            oninput="searchStates()">
+    </div>
+    <div class="hero-buttons">
+        <h2>If you have any question feel free to ask</h2>
+        <a href="/chatbot.html" class="btn btn-primary">
+            AI Chatbot
+        </a>
+    </div>
+
+    <!-- Main content -->
+    <main class="main-content">
+        <!-- Page Introduction -->
+        <section class="page-intro">
+            <h2>Discover Amazing Indian States!</h2>
+            <p>Learn fascinating facts about all 28 states and their capitals with fun, detailed information! 🌟</p>
+        </section>
+
+        <!-- States Container -->
+        <div class="states-container" id="statesContainer">
+            <!-- States Container -->
+            <div class="states-container" id="statesContainer">
+                <!-- Andhra Pradesh -->
+                <div class="state-entry" style="animation-delay: 0.1s;">
+                    <img src="./assets/states/1.png" alt="Andhra Pradesh" class="state-image">
+                    <div class="state-content">
+                        <h3 class="state-title">
+                            Andhra Pradesh
+                            <span class="capital-badge">Amaravati</span>
+                        </h3>
+                        <p class="state-description">
+                            Andhra Pradesh is a vibrant state in southeastern India, famous for its rich cultural
+                            heritage, ancient temples, and beautiful coastline along the Bay of Bengal. The capital city
+                            Amaravati is a planned modern city being developed on the banks of the Krishna River.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Home to the famous Tirumala Venkateswara Temple</li>
+                                <li>Known for spicy Andhra cuisine and pickles</li>
+                                <li>Birthplace of Kuchipudi classical dance form</li>
+                                <li>Major producer of rice and chilies in India</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Arunachal Pradesh -->
+                <div class="state-entry" style="animation-delay: 0.2s;">
+                    <img src="./assets/states/2.png" alt="Arunachal Pradesh" class="state-image">
+                    <div class="state-content">
+                        <h3 class="state-title">
+                            Arunachal Pradesh
+                            <span class="capital-badge">Itanagar</span>
+                        </h3>
+                        <p class="state-description">
+                            Known as the "Land of the Rising Sun," Arunachal Pradesh is the easternmost state of India
+                            where the sun rises first. This beautiful state is characterized by snow-capped mountains,
+                            pristine valleys, and diverse tribal cultures.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>First place in India to see sunrise</li>
+                                <li>Home to over 26 major tribes and 100+ sub-tribes</li>
+                                <li>Rich in biodiversity with rare orchids and wildlife</li>
+                                <li>Buddhism and indigenous faiths are widely practiced</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assam -->
+                <div class="state-entry" style="animation-delay: 0.3s;">
+                    <img src="./assets/states/3.png" alt="Assam" class="state-image">
+                    <div class="state-content">
+                        <h3 class="state-title">
+                            Assam
+                            <span class="capital-badge">Dispur</span>
+                        </h3>
+                        <p class="state-description">
+                            Assam is renowned worldwide for its tea gardens, rich wildlife, and the mighty Brahmaputra
+                            River. This northeastern state is famous for its silk production, cultural festivals, and
+                            one-horned rhinoceros.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Largest tea-producing state in India</li>
+                                <li>Home to the famous one-horned rhinoceros</li>
+                                <li>Kaziranga National Park is a UNESCO World Heritage Site</li>
+                                <li>Famous for Bihu festival and Assamese silk</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bihar -->
+                <div class="state-entry" style="animation-delay: 0.4s;">
+                    <img src="./assets/states/4.png" alt="Bihar" class="state-image">
+                    <div class="state-content">
+                        <h3 class="state-title">
+                            Bihar
+                            <span class="capital-badge">Patna</span>
+                        </h3>
+                        <p class="state-description">
+                            Bihar is one of the oldest inhabited places in the world and holds immense historical
+                            significance as the birthplace of Buddhism and Jainism. It was home to ancient universities
+                            like Nalanda and Vikramshila.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Birthplace of Lord Buddha and Mahavira</li>
+                                <li>Ancient Nalanda University was here</li>
+                                <li>Bodh Gaya is where Buddha attained enlightenment</li>
+                                <li>Rich in archaeological sites and monuments</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chhattisgarh -->
+                <div class="state-entry" style="animation-delay: 0.5s;">
+                    <img src="./assets/states/5.png" alt="Chhattisgarh" class="state-image">
+                    <div class="state-content">
+                        <h3 class="state-title">
+                            Chhattisgarh
+                            <span class="capital-badge">Raipur</span>
+                        </h3>
+                        <p class="state-description">
+                            Chhattisgarh, known as the "Rice Bowl of India," is blessed with dense forests, beautiful
+                            waterfalls, and rich mineral resources. The state has a strong tribal culture and is famous
+                            for its handicrafts.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Called the "Rice Bowl of India"</li>
+                                <li>Rich in coal, iron ore, and limestone</li>
+                                <li>Home to many beautiful waterfalls and caves</li>
+                                <li>Famous for tribal art and handicrafts</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 0.6s;">
+                    <img src="./assets/states/6.png" alt="Goa" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Goa
+                            <span class="capital-badge">Panaji</span>
+                        </h2>
+                        <p class="state-description">
+                            Goa, India's smallest state, is famous for its pristine beaches, vibrant nightlife, and
+                            Portuguese heritage. A top tourist destination known for its relaxed vibe.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Former Portuguese colony till 1961</li>
+                                <li>Known for scenic beaches and water sports</li>
+                                <li>Rich in churches and Portuguese architecture</li>
+                                <li>Hosts popular festivals like Carnival and Sunburn</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 0.7s;">
+                    <img src="./assets/states/7.png" alt="Gujarat" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Gujarat
+                            <span class="capital-badge">Gandhinagar</span>
+                        </h2>
+                        <p class="state-description">
+                            Gujarat, known as the "Jewel of Western India," is the birthplace of Mahatma Gandhi. It's
+                            famous for business culture, textiles, and vibrant festivals like Navratri.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Leading producer of cotton and salt</li>
+                                <li>Home to the Statue of Unity</li>
+                                <li>Known for its rich culture and Garba dance</li>
+                                <li>Birthplace of Mahatma Gandhi and Sardar Patel</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 0.8s;">
+                    <img src="./assets/states/8.png" alt="Haryana" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Haryana
+                            <span class="capital-badge">Chandigarh</span>
+                        </h2>
+                        <p class="state-description">
+                            Haryana is a key agricultural state, known as the "Green Revolution State." It has a strong
+                            sports culture and shares its capital, Chandigarh, with Punjab.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Major contributor to India's food grain stock</li>
+                                <li>Known for wrestling and Olympic champions</li>
+                                <li>Home to Kurukshetra — site of the Mahabharata war</li>
+                                <li>Rapidly growing in industrial and IT sectors</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 0.9s;">
+                    <img src="./assets/states/9.png" alt="Himachal Pradesh" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Himachal Pradesh
+                            <span class="capital-badge">Shimla</span>
+                        </h2>
+                        <p class="state-description">
+                            Himachal Pradesh, meaning "Land of Snow," is known as "Dev Bhoomi" (Land of Gods). This
+                            beautiful hill state is famous for its scenic mountains, apple orchards, and adventure
+                            tourism.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Shimla was the British summer capital</li>
+                                <li>Major producer of apples and hydroelectric power</li>
+                                <li>Popular destination for adventure sports</li>
+                                <li>Home to many ancient temples and monasteries</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="state-entry" style="animation-delay: 1.0s;">
+                    <img src="./assets/states/10.png" alt="Jharkhand" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Jharkhand
+                            <span class="capital-badge">Ranchi</span>
+                        </h2>
+                        <p class="state-description">
+                            Jharkhand, carved out of Bihar in 2000, is known for its rich mineral resources and dense
+                            forests. It is often called the "Land of Forests" and plays a crucial role in India's steel
+                            and coal industries.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Rich in minerals like coal, iron ore, and mica</li>
+                                <li>Home to scenic waterfalls and wildlife sanctuaries</li>
+                                <li>Ranchi is known for its pleasant weather</li>
+                                <li>Birthplace of cricket icon MS Dhoni</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="state-entry" style="animation-delay: 1.1s;">
+                    <img src="./assets/states/11.png" alt="Karnataka" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Karnataka
+                            <span class="capital-badge">Bengaluru</span>
+                        </h2>
+                        <p class="state-description">
+                            Karnataka is a diverse state with rich cultural heritage and technological innovation. Its
+                            capital Bengaluru is known as the "Silicon Valley of India" and is a hub for startups and IT
+                            companies.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Home to UNESCO site Hampi and Mysore Palace</li>
+                                <li>Bengaluru is India's tech capital</li>
+                                <li>Major producer of coffee and sandalwood</li>
+                                <li>Birthplace of classical Carnatic music legends</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 1.2s;">
+                    <img src="./assets/states/12.png" alt="Kerala" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Kerala
+                            <span class="capital-badge">Thiruvananthapuram</span>
+                        </h2>
+                        <p class="state-description">
+                            Kerala, known as "God's Own Country", is famous for its backwaters, beaches, Ayurveda, and
+                            literacy rate. It boasts a blend of lush landscapes and rich traditions.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Highest literacy rate in India</li>
+                                <li>Famous for houseboat tourism and Kathakali dance</li>
+                                <li>Birthplace of Ayurveda and traditional healing</li>
+                                <li>Home to the unique snake boat races</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 1.3s;">
+                    <img src="./assets/states/13.png" alt="Madhya Pradesh" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Madhya Pradesh
+                            <span class="capital-badge">Bhopal</span>
+                        </h2>
+                        <p class="state-description">
+                            Madhya Pradesh, located at the heart of India, is known for its wildlife sanctuaries,
+                            ancient temples, and tribal culture. The state is often referred to as the “Tiger State of
+                            India”.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Home to Kanha and Bandhavgarh tiger reserves</li>
+                                <li>Rich in ancient rock art and caves at Bhimbetka</li>
+                                <li>Khajuraho temples are a UNESCO World Heritage Site</li>
+                                <li>Bhopal is known as the "City of Lakes"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 1.4s;">
+                    <img src="./assets/states/14.png" alt="Maharashtra" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Maharashtra
+                            <span class="capital-badge">Mumbai</span>
+                        </h2>
+                        <p class="state-description">
+                            Maharashtra is India’s economic powerhouse and home to Mumbai – the financial capital. It
+                            combines a rich Maratha heritage with modern urbanization and Bollywood glamor.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Mumbai is the heart of India’s film industry</li>
+                                <li>Gateway of India and Ajanta-Ellora caves are major attractions</li>
+                                <li>Leading producer of sugarcane and grapes</li>
+                                <li>Pune is a major educational and tech hub</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 1.5s;">
+                    <img src="./assets/states/15.png" alt="Manipur" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Manipur
+                            <span class="capital-badge">Imphal</span>
+                        </h2>
+                        <p class="state-description">
+                            Manipur, meaning "Land of Jewels", is known for its classical dance, vibrant culture, and
+                            serene Loktak Lake with floating islands. It is a gateway to India's northeast.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Home to the unique floating Keibul Lamjao National Park</li>
+                                <li>Birthplace of Manipuri classical dance</li>
+                                <li>Rich tradition of handloom and handicrafts</li>
+                                <li>Loktak Lake is the largest freshwater lake in NE India</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 1.6s;">
+                    <img src="./assets/states/16.png" alt="Meghalaya" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Meghalaya
+                            <span class="capital-badge">Shillong</span>
+                        </h2>
+                        <p class="state-description">
+                            Meghalaya, meaning "Abode of Clouds", is renowned for its scenic beauty, rainfall, and
+                            tribal culture. Shillong, its capital, is often called the "Scotland of the East".
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Mawsynram is the wettest place on Earth</li>
+                                <li>Living root bridges are a unique feature</li>
+                                <li>Shillong has a strong rock music culture</li>
+                                <li>Home to beautiful waterfalls and caves</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 1.7s;">
+                    <img src="./assets/states/17.png" alt="Mizoram" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Mizoram
+                            <span class="capital-badge">Aizawl</span>
+                        </h2>
+                        <p class="state-description">
+                            Mizoram, nestled in the hills of Northeast India, is known for its vibrant tribal culture,
+                            bamboo forests, and scenic valleys. Aizawl offers a panoramic view of the lush hills around.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>One of the most literate states in India</li>
+                                <li>Bamboo is a key resource for livelihood</li>
+                                <li>Celebrates unique festivals like Chapchar Kut</li>
+                                <li>Beautiful landscape of hills and valleys</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 1.8s;">
+                    <img src="./assets/states/18.png" alt="Nagaland" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Nagaland
+                            <span class="capital-badge">Kohima</span>
+                        </h2>
+                        <p class="state-description">
+                            Nagaland is known for its diverse tribal communities, rich folklore, and cultural festivals.
+                            Kohima, the capital, is a city steeped in World War II history.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Home to the famous Hornbill Festival</li>
+                                <li>Kohima War Cemetery is a key attraction</li>
+                                <li>Rich in traditional crafts and music</li>
+                                <li>80% of the population belongs to tribal groups</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 1.9s;">
+                    <img src="./assets/states/19.png" alt="Odisha" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Odisha
+                            <span class="capital-badge">Bhubaneswar</span>
+                        </h2>
+                        <p class="state-description">
+                            Odisha is a land of temples, classical dance, and beautiful coastline. Bhubaneswar, the
+                            capital, is known as the Temple City of India.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Famous for Konark Sun Temple and Jagannath Temple</li>
+                                <li>Birthplace of Odissi classical dance</li>
+                                <li>Chilika Lake is Asia’s largest coastal lagoon</li>
+                                <li>Has one of India’s oldest maritime traditions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 2.0s;">
+                    <img src="./assets/states/20.png" alt="Punjab" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Punjab
+                            <span class="capital-badge">Chandigarh</span>
+                        </h2>
+                        <p class="state-description">
+                            Punjab, the land of five rivers, is known for its vibrant culture, agriculture, and rich
+                            Sikh heritage. Its shared capital Chandigarh is a modern planned city.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Golden Temple in Amritsar is a major spiritual site</li>
+                                <li>Key contributor to India’s food grain supply</li>
+                                <li>Famous for Bhangra dance and Punjabi cuisine</li>
+                                <li>Chandigarh was designed by Le Corbusier</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 2.1s;">
+                    <img src="./assets/states/21.png" alt="Rajasthan" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Rajasthan
+                            <span class="capital-badge">Jaipur</span>
+                        </h2>
+                        <p class="state-description">
+                            Rajasthan, the largest state in India, is famous for its desert landscape, royal palaces,
+                            and historical forts. Jaipur, the Pink City, is a major tourist hub.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Home to Thar Desert and majestic forts</li>
+                                <li>Rajasthan hosts the vibrant Pushkar Fair</li>
+                                <li>Jaipur is a UNESCO World Heritage City</li>
+                                <li>Known for traditional crafts and textiles</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 2.2s;">
+                    <img src="./assets/states/22.png" alt="Sikkim" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Sikkim
+                            <span class="capital-badge">Gangtok</span>
+                        </h2>
+                        <p class="state-description">
+                            Sikkim is a small Himalayan state known for its pristine landscapes, Buddhist culture, and
+                            being India's first fully organic state.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Home to Mt. Kanchenjunga, India's highest peak</li>
+                                <li>First Indian state to become 100% organic</li>
+                                <li>Known for monasteries and prayer flags</li>
+                                <li>Gangtok offers stunning views and clean air</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 2.3s;">
+                    <img src="./assets/states/23.png" alt="Tamil Nadu" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Tamil Nadu
+                            <span class="capital-badge">Chennai</span>
+                        </h2>
+                        <p class="state-description">
+                            Tamil Nadu is rich in culture, temples, and classical art forms. Chennai, its capital, is a
+                            cultural and economic hub of South India.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Home to ancient Dravidian temples</li>
+                                <li>Birthplace of Bharatanatyam dance</li>
+                                <li>Leading producer of textiles and films</li>
+                                <li>Chennai has India’s second largest beach</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 2.4s;">
+                    <img src="./assets/states/24.png" alt="Telangana" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Telangana
+                            <span class="capital-badge">Hyderabad</span>
+                        </h2>
+                        <p class="state-description">
+                            Telangana, India’s youngest state formed in 2014, blends ancient heritage with modern tech.
+                            Its capital Hyderabad is known for biryani, pearls, and IT.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Home to Charminar and Golconda Fort</li>
+                                <li>Hyderabad is a major IT and pharma hub</li>
+                                <li>Birthplace of famous Deccani cuisine</li>
+                                <li>Ramoji Film City is the world’s largest studio</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 2.5s;">
+                    <img src="./assets/states/25.png" alt="Tripura" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Tripura
+                            <span class="capital-badge">Agartala</span>
+                        </h2>
+                        <p class="state-description">
+                            Tripura, one of the smallest states in India, is rich in tribal culture, bamboo handicrafts,
+                            and lush green landscapes. Agartala is the second-largest city in Northeast India.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Famous for Ujjayanta Palace and Neermahal</li>
+                                <li>Known for bamboo and cane crafts</li>
+                                <li>Over 60% of the area is forest-covered</li>
+                                <li>Celebrates unique tribal festivals</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 2.6s;">
+                    <img src="./assets/states/26.png" alt="Uttar Pradesh" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Uttar Pradesh
+                            <span class="capital-badge">Lucknow</span>
+                        </h2>
+                        <p class="state-description">
+                            Uttar Pradesh, India's most populous state, is known for its spiritual, historical, and
+                            cultural significance. Lucknow is famous for its Nawabi elegance and heritage.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Home to the Taj Mahal and Varanasi</li>
+                                <li>Major center for politics and administration</li>
+                                <li>Rich in classical music, dance, and poetry</li>
+                                <li>Birthplace of Ramayana and Mahabharata stories</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 2.7s;">
+                    <img src="./assets/states/27.png" alt="Uttarakhand" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            Uttarakhand
+                            <span class="capital-badge">Dehradun</span>
+                        </h2>
+                        <p class="state-description">
+                            Uttarakhand is a Himalayan state known as "Devbhumi" or the Land of Gods. It is famous for
+                            pilgrimage sites, scenic beauty, and adventure tourism.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Home to Kedarnath and Badrinath temples</li>
+                                <li>Major center for yoga and wellness</li>
+                                <li>Rich in biodiversity and national parks</li>
+                                <li>Dehradun is a historic and educational city</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-entry" style="animation-delay: 2.8s;">
+                    <img src="./assets/states/28.png" alt="West Bengal" class="state-image">
+                    <div class="state-content">
+                        <h2 class="state-title">
+                            West Bengal
+                            <span class="capital-badge">Kolkata</span>
+                        </h2>
+                        <p class="state-description">
+                            West Bengal, with a rich literary and cultural heritage, is known for its art, architecture,
+                            and cuisine. Kolkata, the capital, was once the capital of British India.
+                        </p>
+                        <div class="state-facts">
+                            <h4>🌟 Amazing Facts:</h4>
+                            <ul>
+                                <li>Birthplace of Rabindranath Tagore</li>
+                                <li>Famous for Durga Puja and sweets like rasgulla</li>
+                                <li>Darjeeling tea is world-famous</li>
+                                <li>Home to the iconic Howrah Bridge</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <!-- India Map Section at the end using your india.png -->
+            <section class="india-map-section">
+                <h2 class="map-title">🗺 Map of India</h2>
+                <img src="./assets/states/india.png" alt="India Map with States and Capitals" class="india-map-img" />
+            </section>
+    </main>
+    <script src="study-materials.js"></script>
+</body>
+
+</html>

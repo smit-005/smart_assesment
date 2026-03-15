@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - QuiznLearn</title>
+    <link rel="stylesheet" href="dashboard.css">
+        <link rel="icon" type="image/png" href="./assets/logo.png">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/home" class="logo-link" style="display:flex; align-items:center; text-decoration:none;">
+                    <img src="./assets/logo.png" alt="QuiznLearn Logo"
+                        style="width:40px; height:40px; margin-right:10px; border-radius:5px;">
+                    <h2>QuiznLearn</h2>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <!-- Dynamic Home link -->
+                    <a href="/home" class="nav-link" id="home-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/profile" class="nav-link">Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/study-materials" class="nav-link">Study Materials</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/contact" class="nav-link">Contact Us</a>
+                </li>
+                <li class="nav-item" id="auth-item">
+                    <a href="/login" class="nav-link" id="auth-link">Login</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h1>Dashboard</h1>
+                <p id="welcomeMessage">Welcome to your dashboard</p>
+            </div>
+
+            <!-- Teacher Dashboard -->
+            <div class="dashboard-section" id="teacherDashboard" style="display: none;">
+                <div class="dashboard-actions">
+                    <a href="/create-quiz" class="btn btn-primary">Create New Quiz</a>
+                    <a href="/teacher-dashboard" class="btn btn-secondary">View All Quizzes</a>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-content">
+                            <h3>Total Quizzes</h3>
+                            <p id="totalQuizzes">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <h3>Active Quizzes</h3>
+                            <p id="activeQuizzes">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-content">
+                            <h3>Total Questions</h3>
+                            <p id="totalQuestions">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-quizzes">
+                    <h2>Recent Quizzes</h2>
+                    <div class="quiz-list" id="recentQuizzesList">
+                        <!-- Recent quizzes will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Dashboard -->
+            <div class="dashboard-section" id="studentDashboard" style="display: none;">
+                <div class="dashboard-actions">
+                    <a href="/student-dashboard" class="btn btn-primary">Join Quiz</a>
+                    <a href="/student-dashboard" class="btn btn-secondary">View Available Quizzes</a>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <h3>Quizzes Taken</h3>
+                            <p id="quizzesTaken">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-content">
+                            <h3>Average Time</h3>
+                            <p id="averageTime">0 min</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-content">
+                            <h3>Success Rate</h3>
+                            <p id="successRate">0%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h2>Recent Activity</h2>
+                    <div class="activity-list" id="recentActivityList">
+                        <!-- Recent activity will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading-state" id="loadingState">
+                <div class="spinner"></div>
+                <p>Loading dashboard...</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

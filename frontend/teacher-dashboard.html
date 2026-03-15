@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Teacher Dashboard for QuiznLearn - Manage quizzes and track student progress.">
+    <title>Teacher Dashboard - QuiznLearn</title>
+    <link rel="icon" type="image/png" href="./assets/logo.png">
+    <link rel="stylesheet" href="teacher-dashboard.css">
+
+    <link rel="preload"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        as="style">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</head>
+
+<body>
+    <div class="animated-background">
+        <div class="bg-shape"></div>
+        <div class="bg-shape"></div>
+        <div class="bg-shape"></div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="/home" class="nav-logo">
+                <img src="./assets/logo.png" alt="QuiznLearn Logo">
+                <h2>QuiznLearn</h2>
+            </a>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="/teacher-dashboard" class="nav-link active">Teacher Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/profile" class="nav-link">Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/statistics" class="nav-link">Statistics</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/contact" class="nav-link">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" id="logoutBtn">Logout</a>
+                </li>
+            </ul>
+
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="dashboard-header scroll-reveal">
+                <h1>Teacher Dashboard</h1>
+                <p id="welcomeMessage">Welcome back! Manage your quizzes and track student progress.</p>
+
+                <div class="dashboard-buttons">
+                    <a href="/create-quiz" class="btn btn-primary"><span><i
+                                class="bi bi-plus-circle-fill"></i></span>Create New Quiz</a>
+                    <a href="/statistics" class="btn btn-secondary"><span><i
+                                class="bi bi-bar-chart-line-fill"></i></span>View Student Progress</a>
+                </div>
+            </div>
+
+            <section class="section recent-quizzes">
+                <div class="section-header scroll-reveal">
+                    <div class="section-badge">
+                        <span>📚</span>
+                        My Quizzes
+                    </div>
+                    <h2 class="section-title">Manage Your Assessments</h2>
+                    <p class="section-description">Here are all the quizzes you've created. Click on any quiz to view
+                        detailed results.</p>
+                </div>
+                <div id="quizzesList" class="quiz-list">
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Quiz Results Modal -->
+    <!-- Results Modal -->
+    <div id="resultsModal" class="modal">
+        <div class="modal-content">
+            <span id="resultsModalClose" class="close">&times;</span>
+            <h2 id="resultsModalTitle">Quiz Results</h2>
+            <div id="resultsModalBody">
+                <!-- Results will be injected here -->
+            </div>
+        </div>
+    </div>
+
+
+
+    <footer class="footer">
+        <p>© 2025 <strong>QuiznLearn</strong>. All rights reserved.</p>
+    </footer>
+
+    <a href="#" class="back-to-top" id="back-to-top">
+        <span>↑</span>
+    </a>
+
+    <script src="teacher-dashboard.js"></script>
+</body>
+
+</html>
